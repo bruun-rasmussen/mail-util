@@ -48,7 +48,7 @@ public class MailMessageParser
       if (cfg != null) {
         try (InputStream is = cfg.openStream()) {
           config.load(is);
-          LOG.info("{} loaded", cfg);
+          LOG.debug("{} loaded", cfg);
         }
         catch (IOException ex) {
           throw new IllegalArgumentException(cfg + " " + ex.getMessage());
@@ -568,7 +568,7 @@ public class MailMessageParser
       String taggedHref = tagger.amendHrefAddress(sourceHref, encAttr == null ? "UTF-8" : encAttr.getValue());
       if (!StringUtils.equals(sourceHref, taggedHref)) {
         attr.setValue(taggedHref);
-        LOG.info("'{}' \u2192 '{}'", sourceHref, taggedHref);
+        LOG.debug("'{}' \u2192 '{}'", sourceHref, taggedHref);
       }
     }
 

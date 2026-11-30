@@ -178,7 +178,7 @@ public abstract class MailPartData implements MailPartSource, Serializable
 
       if (res == 301 || res == 302) {
         String location = conn.getHeaderField("Location");
-        LOG.info("Redirect ({} {}) {} \u9192 {}", res, conn.getResponseMessage(), url, location);
+        LOG.info("Redirect ({} {}) {} \u2192 {}", res, conn.getResponseMessage(), url, location);
         url = new URL(url, location);  // Deal with relative URLs
         continue;
       }
@@ -279,7 +279,7 @@ public abstract class MailPartData implements MailPartSource, Serializable
 
     byte content[] = IOUtils.toByteArray(conn);
     long t2 = System.currentTimeMillis();
-    LOG.info("{}: fetched {} bytes of {} ({}ms)", url, content.length, (contentEncoding == null ? "" : "[" + contentEncoding + "]-encoded ") + contentType, t2-t1);
+    LOG.debug("{}: fetched {} bytes of {} ({}ms)", url, content.length, (contentEncoding == null ? "" : "[" + contentEncoding + "]-encoded ") + contentType, t2-t1);
     return new BinaryData(contentType, name, content);
   }
 
